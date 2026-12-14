@@ -3,7 +3,7 @@ report 50150 "ARC Collections Queue Report"
     Caption = 'Collections Queue Report';
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
-    DefaultRenderingLayout = ARCCollectionsRDLC;
+    //  DefaultRenderingLayout = ARCCollectionsRDLC;
 
     dataset
     {
@@ -98,15 +98,15 @@ report 50150 "ARC Collections Queue Report"
         TotalLbl = 'Total Outstanding';
     }
 
-    rendering
-    {
-        layout(ARCCollectionsRDLC)
-        {
-            Type = RDLC;
-            LayoutFile = 'src/Reports/ARCCollectionsQueue.rdlc';
-            Caption = 'Collections Queue (RDLC)';
-        }
-    }
+    // rendering
+    // {
+    //     layout(ARCCollectionsRDLC)
+    //     {
+    //         Type = RDLC;
+    //         LayoutFile = 'src/Reports/ARCCollectionsQueue.rdlc';
+    //         Caption = 'Collections Queue (RDLC)';
+    //     }
+    // }
 
     var
         IncludeClosed: Boolean;
