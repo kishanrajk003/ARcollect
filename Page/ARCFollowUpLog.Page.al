@@ -27,4 +27,41 @@ page 50171 "ARC Follow-up Log"
             }
         }
     }
+    actions
+    {
+        area(Processing)
+        {
+            action(DownloadWord)
+            {
+                Caption = 'Download as Word';
+                Image = Word;
+                ToolTip = 'Download the follow-up history shown on this page as a Word document.';
+
+                trigger OnAction()
+                var
+                    FollowUpLog: Record "ARC Follow-up Log";
+                    TempBlob: Codeunit "Temp Blob";
+                    RecRef: RecordRef;
+                    OutStr: OutStream;
+                    InStr: InStream;
+                begin
+                    // Keep the filters currently applied on the page
+                    FollowUpLog.CopyFilters(Rec);
+                    RecRef.GetTable(FollowUpLog);
+
+                    TempBlob.CreateOutStream(OutStr);
+                    Report.SaveAs(Report::"ARC Follow-up Log Report", '', ReportFormat::Word, OutStr, RecRef);
+
+                    TempBlob.CreateInStream(InStr);
+                    DownloadFromStream(InStr, 'Download follow-up history', '', '', 'FollowUpHistory.docx');
+                end;
+            }
+        }
+        area(Promoted)
+        {
+            actionref(DownloadWord_Promoted; DownloadWord)
+            {
+            }
+        }
+    }
 }
