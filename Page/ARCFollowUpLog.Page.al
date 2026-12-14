@@ -44,6 +44,7 @@ page 50171 "ARC Follow-up Log"
                     RecRef: RecordRef;
                     OutStr: OutStream;
                     InStr: InStream;
+                    FileName: Text;
                 begin
                     // Keep the filters currently applied on the page
                     FollowUpLog.CopyFilters(Rec);
@@ -53,7 +54,8 @@ page 50171 "ARC Follow-up Log"
                     Report.SaveAs(Report::"ARC Follow-up Log Report", '', ReportFormat::Word, OutStr, RecRef);
 
                     TempBlob.CreateInStream(InStr);
-                    DownloadFromStream(InStr, 'Download follow-up history', '', '', 'FollowUpHistory.docx');
+                    FileName := 'FollowUpHistory.docx';
+                    DownloadFromStream(InStr, 'Download follow-up history', '', '', FileName);
                 end;
             }
         }
