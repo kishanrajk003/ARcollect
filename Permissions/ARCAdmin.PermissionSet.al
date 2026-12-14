@@ -4,6 +4,7 @@ permissionset 50156 "ARC Admin"
     Caption = 'ARCollect Admin';
 
     Permissions =
+        report "ARC Aged Balances" = X,
         page "ARC Follow-up FactBox" = X,
         codeunit "ARC Invoice Actions" = X,
         tabledata "Sales Invoice Header" = R,
@@ -40,5 +41,4 @@ permissionset 50156 "ARC Admin"
         tabledata "User Setup" = R,
         tabledata "Company Information" = R,
         tabledata "General Ledger Setup" = R;
-
 }
