@@ -41,6 +41,11 @@ codeunit 50185 "ARC Invoice Actions"
     var
         Dispatch: Record "ARC Reminder Dispatch";
     begin
+        if CustLedgerEntryNo = 0 then begin
+            Message('This document has no customer ledger entry, so it has no reminder history.');
+            exit;
+        end;
+
         Dispatch.SetRange("Cust. Ledger Entry No.", CustLedgerEntryNo);
         Page.Run(Page::"ARC Reminder Dispatches", Dispatch);
     end;
@@ -49,6 +54,11 @@ codeunit 50185 "ARC Invoice Actions"
     var
         FollowUpLog: Record "ARC Follow-up Log";
     begin
+        if CustLedgerEntryNo = 0 then begin
+            Message('This document has no customer ledger entry, so it has no follow-up history.');
+            exit;
+        end;
+
         FollowUpLog.SetRange("Cust. Ledger Entry No.", CustLedgerEntryNo);
         Page.Run(Page::"ARC Follow-up Log", FollowUpLog);
     end;
@@ -78,7 +88,7 @@ codeunit 50185 "ARC Invoice Actions"
             Message('Only open sales invoices can be followed up. This one is already paid, or it is not an invoice.');
             exit(false);
         end;
-
+        Commit();
         exit(true);
     end;
 }

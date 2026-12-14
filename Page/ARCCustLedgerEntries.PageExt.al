@@ -116,7 +116,7 @@ pageextension 50186 "ARC Cust. Ledger Entries" extends "Customer Ledger Entries"
                 action(ARCFollowUpLog)
                 {
                     ApplicationArea = All;
-                    Caption = 'Follow-up Log';
+                    Caption = 'Follow-up History';
                     Image = Log;
                     ToolTip = 'See everything logged for this invoice.';
 
@@ -149,7 +149,7 @@ pageextension 50186 "ARC Cust. Ledger Entries" extends "Customer Ledger Entries"
     var
         ARCIsOpenInvoice: Boolean;
 
-    trigger OnAfterGetRecord()
+    trigger OnAfterGetCurrRecord()
     begin
         ARCIsOpenInvoice := (Rec."Document Type" = Rec."Document Type"::Invoice) and Rec.Open;
     end;

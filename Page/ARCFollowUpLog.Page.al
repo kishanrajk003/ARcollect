@@ -1,6 +1,6 @@
 page 50171 "ARC Follow-up Log"
 {
-    Caption = 'Follow-up Log';
+    Caption = 'Follow-up History';
     PageType = List;
     ApplicationArea = All;
     UsageCategory = Lists;
