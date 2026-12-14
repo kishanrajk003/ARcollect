@@ -3,6 +3,8 @@ report 50150 "ARC Follow-up Log Report"
     Caption = 'Follow-up History Report';
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
+    DefaultRenderingLayout = FollowUpWord;
+    WordMergeDataItem = FollowUpLog;
 
     dataset
     {
@@ -13,7 +15,6 @@ report 50150 "ARC Follow-up Log Report"
 
             column(CompanyName; CompanyProperty.DisplayName()) { }
             column(RunDate; Format(Today(), 0, 4)) { }
-
             column(EntryNo; "Entry No.") { }
             column(LoggedAt; "Logged At") { }
             column(DocumentNo; "Document No.") { }
@@ -30,7 +31,16 @@ report 50150 "ARC Follow-up Log Report"
             column(CallbackOwner; "Callback Owner") { }
         }
     }
-
+    rendering
+    {
+        layout(FollowUpWord)
+        {
+            Type = Word;
+            LayoutFile = 'Layouts/FollowUpHistory.docx';
+            Caption = 'Follow-up History (Word)';
+            Summary = 'Follow-up history in Word format';
+        }
+    }
     labels
     {
         ReportTitleLbl = 'Follow-up History';
@@ -48,4 +58,6 @@ report 50150 "ARC Follow-up Log Report"
         CallbackDateLbl = 'Callback Date';
         CallbackOwnerLbl = 'Callback Owner';
     }
+
+
 }
