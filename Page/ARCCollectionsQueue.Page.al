@@ -118,6 +118,14 @@ page 50154 "ARC Collections Queue"
                 end;
             }
 
+            action(AgedBalances)
+            {
+                Caption = 'Aged Balances Report';
+                Image = Report;
+                ToolTip = 'Preview or print open and overdue balances by age.';
+                RunObject = report "ARC Aged Balances";
+            }
+
             action(MessageTemplates)
             {
                 Caption = 'Message Templates';
@@ -269,6 +277,9 @@ page 50154 "ARC Collections Queue"
         area(Promoted)
         {
             actionref(RefreshQueue_Promoted; RefreshQueue)
+            {
+            }
+            actionref(AgedBalances_Promoted; AgedBalances)
             {
             }
             actionref(OpenCustomer_Promoted; OpenCustomer)

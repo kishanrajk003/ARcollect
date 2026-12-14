@@ -3,3 +3,6 @@
 *.app
 .vscode/settings.json
 .vscode/launch.json
+.vscode/.alcache/
+
+.vscode/.alcache/
