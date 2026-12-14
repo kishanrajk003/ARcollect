@@ -31,24 +31,42 @@ page 50171 "ARC Follow-up Log"
     {
         area(Processing)
         {
+
             action(DownloadWord)
             {
-                Caption = 'Download as Word';
+                Caption = 'Download Last 30 as Word';
                 Image = Word;
-                ToolTip = 'Download the follow-up history shown on this page as a Word document.';
+                ToolTip = 'Download the 30 most recent follow-up entries as a Word document.';
 
                 trigger OnAction()
                 var
                     FollowUpLog: Record "ARC Follow-up Log";
+                    ReportLog: Record "ARC Follow-up Log";
                     TempBlob: Codeunit "Temp Blob";
                     RecRef: RecordRef;
                     OutStr: OutStream;
                     InStr: InStream;
                     FileName: Text;
+                    FirstEntryNo: Integer;
+                    MaxEntries: Integer;
                 begin
-                    // Keep the filters currently applied on the page
+                    MaxEntries := 30;
+
+                    // Respect the filters currently applied on the page
                     FollowUpLog.CopyFilters(Rec);
-                    RecRef.GetTable(FollowUpLog);
+                    if not FollowUpLog.FindLast() then begin
+                        Message('There are no follow-up entries to download.');
+                        exit;
+                    end;
+
+                    // Step back to the 30th newest entry (stops at the first record if fewer exist)
+                    FollowUpLog.Next(-(MaxEntries - 1));
+                    FirstEntryNo := FollowUpLog."Entry No.";
+
+                    // Build the filtered set that goes to the report
+                    ReportLog.CopyFilters(Rec);
+                    ReportLog.SetFilter("Entry No.", '%1..', FirstEntryNo);
+                    RecRef.GetTable(ReportLog);
 
                     TempBlob.CreateOutStream(OutStr);
                     Report.SaveAs(Report::"ARC Follow-up Log Report", '', ReportFormat::Word, OutStr, RecRef);
@@ -58,6 +76,7 @@ page 50171 "ARC Follow-up Log"
                     DownloadFromStream(InStr, 'Download follow-up history', '', '', FileName);
                 end;
             }
+
         }
         area(Promoted)
         {
