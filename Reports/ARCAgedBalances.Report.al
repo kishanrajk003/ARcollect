@@ -10,7 +10,7 @@ report 50189 "ARC Aged Balances"
         dataitem(Header; Integer)
         {
             DataItemTableView = sorting(Number) where(Number = const(1));
-            column(AsOfDateText; Format(AsOfDate, 0, 4)) { }
+            column(AsOfDateText; Format(Today(), 0, 4)) { }
             column(CompanyNameText; CompanyName()) { }
         }
         dataitem(Customer; Customer)
@@ -48,38 +48,6 @@ report 50189 "ARC Aged Balances"
         }
     }
 
-    requestpage
-    {
-        layout
-        {
-            area(Content)
-            {
-                group(Options)
-                {
-                    Caption = 'Options';
-                    field(AsOfDateField; AsOfDate)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'As Of Date';
-                        ToolTip = 'Balances and ageing are calculated as of this date.';
-                    }
-                    field(InvoicesOnlyField; InvoicesOnly)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Invoices Only';
-                        ToolTip = 'Leave out credit memos, payments and other open entries.';
-                    }
-                }
-            }
-        }
-
-        trigger OnOpenPage()
-        begin
-            if AsOfDate = 0D then
-                AsOfDate := Today();
-        end;
-    }
-
     rendering
     {
         layout(WordLayout)
@@ -91,40 +59,26 @@ report 50189 "ARC Aged Balances"
         }
     }
 
-    trigger OnPreReport()
-    begin
-        if AsOfDate = 0D then
-            AsOfDate := Today();
-    end;
-
     local procedure CalcAmounts(CustomerNo: Code[20]): Boolean
     var
-        CustLedgerEntry: Record "Cust. Ledger Entry";
+        CollectionEntry: Record "ARC Collection Entry";
         i: Integer;
         HasBalance: Boolean;
     begin
         Clear(Amounts);
-        CustLedgerEntry.SetCurrentKey("Customer No.", "Posting Date");
-        CustLedgerEntry.SetRange("Customer No.", CustomerNo);
-        if AsOfDate = Today() then
-            CustLedgerEntry.SetRange(Open, true)
-        else begin
-            CustLedgerEntry.SetFilter("Posting Date", '..%1', AsOfDate);
-            CustLedgerEntry.SetFilter("Date Filter", '..%1', AsOfDate);
-        end;
-        if InvoicesOnly then
-            CustLedgerEntry.SetRange("Document Type", CustLedgerEntry."Document Type"::Invoice);
-        CustLedgerEntry.SetAutoCalcFields("Remaining Amt. (LCY)");
+        CollectionEntry.SetRange("Customer No.", CustomerNo);
+        CollectionEntry.SetFilter(Status, '<>%1', CollectionEntry.Status::Closed);
+        CollectionEntry.SetAutoCalcFields("Remaining Amount (LCY)");
 
-        if CustLedgerEntry.FindSet() then
+        if CollectionEntry.FindSet() then
             repeat
-                if CustLedgerEntry."Remaining Amt. (LCY)" <> 0 then begin
-                    i := BucketNo(CustLedgerEntry."Due Date");
-                    Amounts[i] += CustLedgerEntry."Remaining Amt. (LCY)";
-                    GrandTotal[i] += CustLedgerEntry."Remaining Amt. (LCY)";
+                if CollectionEntry."Remaining Amount (LCY)" <> 0 then begin
+                    i := BucketNo(CollectionEntry."Due Date");
+                    Amounts[i] += CollectionEntry."Remaining Amount (LCY)";
+                    GrandTotal[i] += CollectionEntry."Remaining Amount (LCY)";
                     HasBalance := true;
                 end;
-            until CustLedgerEntry.Next() = 0;
+            until CollectionEntry.Next() = 0;
 
         exit(HasBalance);
     end;
@@ -137,7 +91,7 @@ report 50189 "ARC Aged Balances"
         if DueDate = 0D then
             exit(6);
 
-        Days := AsOfDate - DueDate;
+        Days := Today() - DueDate;
         if Days <= 0 then
             exit(1);
         if Days <= 30 then
@@ -167,6 +121,4 @@ report 50189 "ARC Aged Balances"
     var
         Amounts: array[6] of Decimal;
         GrandTotal: array[6] of Decimal;
-        AsOfDate: Date;
-        InvoicesOnly: Boolean;
 }
