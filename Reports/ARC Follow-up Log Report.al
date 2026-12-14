@@ -4,7 +4,6 @@ report 50150 "ARC Follow-up Log Report"
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
     DefaultRenderingLayout = FollowUpWord;
-    WordMergeDataItem = FollowUpLog;
 
     dataset
     {
@@ -13,34 +12,36 @@ report 50150 "ARC Follow-up Log Report"
             DataItemTableView = sorting("Entry No.") order(descending);
             RequestFilterFields = "Customer No.", "Document No.", "Follow-up Type", Channel, "Logged At";
 
-            column(CompanyName; CompanyProperty.DisplayName()) { }
+            column(CompanyName; CompanyName()) { }
             column(RunDate; Format(Today(), 0, 4)) { }
             column(EntryNo; "Entry No.") { }
-            column(LoggedAt; "Logged At") { }
+            column(LoggedAt; FmtDateTime("Logged At")) { }
             column(DocumentNo; "Document No.") { }
             column(CustomerNo; "Customer No.") { }
             column(FollowUpType; Format("Follow-up Type")) { }
             column(Channel; Format(Channel)) { }
-            column(Result; Result) { }
+            column(Result; Format(Result)) { }
             column(Notes; Notes) { }
             column(UserID; "User ID") { }
-            column(PromiseDate; "Promise Date") { }
-            column(PromiseAmount; "Promise Amount") { }
-            column(DisputeReason; "Dispute Reason") { }
-            column(CallbackDate; "Callback Date") { }
-            column(CallbackOwner; "Callback Owner") { }
+            column(PromiseDate; Format("Promise Date")) { }
+            column(PromiseAmount; FmtAmount("Promise Amount")) { }
+            column(DisputeReason; Format("Dispute Reason")) { }
+            column(CallbackDate; Format("Callback Date")) { }
+            column(CallbackOwner; Format("Callback Owner")) { }
         }
     }
+
     rendering
     {
         layout(FollowUpWord)
         {
             Type = Word;
-            LayoutFile = 'Layouts/FollowUpHistory.docx';
+            LayoutFile = './Layouts/FollowUpHistory.docx';
             Caption = 'Follow-up History (Word)';
             Summary = 'Follow-up history in Word format';
         }
     }
+
     labels
     {
         ReportTitleLbl = 'Follow-up History';
@@ -59,5 +60,15 @@ report 50150 "ARC Follow-up Log Report"
         CallbackOwnerLbl = 'Callback Owner';
     }
 
+    local procedure FmtDateTime(Value: DateTime): Text
+    begin
+        if Value = 0DT then
+            exit('');
+        exit(Format(Value, 0, '<Day,2>-<Month,2>-<Year4> <Hours24,2>:<Minutes,2>'));
+    end;
 
+    local procedure FmtAmount(Value: Decimal): Text
+    begin
+        exit(Format(Value, 0, '<Precision,2:2><Standard Format,0>'));
+    end;
 }
