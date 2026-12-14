@@ -28,6 +28,23 @@ report 50150 "ARC Follow-up Log Report"
             column(DisputeReason; Format("Dispute Reason")) { }
             column(CallbackDate; Format("Callback Date")) { }
             column(CallbackOwner; Format("Callback Owner")) { }
+
+            trigger OnPreDataItem()
+            var
+                LastEntry: Record "ARC Follow-up Log";
+            begin
+                // 0 = no limit (e.g. when run from Tell Me)
+                if MaxEntries <= 0 then
+                    exit;
+
+                // Find the Entry No. of the Nth newest record and report from there up
+                LastEntry.CopyFilters(FollowUpLog);
+                LastEntry.SetCurrentKey("Entry No.");
+                if LastEntry.FindLast() then begin
+                    LastEntry.Next(-(MaxEntries - 1));
+                    FollowUpLog.SetFilter("Entry No.", '%1..', LastEntry."Entry No.");
+                end;
+            end;
         }
     }
 
@@ -60,6 +77,11 @@ report 50150 "ARC Follow-up Log Report"
         CallbackOwnerLbl = 'Callback Owner';
     }
 
+    procedure SetMaxEntries(NewMax: Integer)
+    begin
+        MaxEntries := NewMax;
+    end;
+
     local procedure FmtDateTime(Value: DateTime): Text
     begin
         if Value = 0DT then
@@ -71,4 +93,7 @@ report 50150 "ARC Follow-up Log Report"
     begin
         exit(Format(Value, 0, '<Precision,2:2><Standard Format,0>'));
     end;
+
+    var
+        MaxEntries: Integer;
 }

@@ -40,37 +40,16 @@ page 50171 "ARC Follow-up Log"
 
                 trigger OnAction()
                 var
-                    FollowUpLog: Record "ARC Follow-up Log";
-                    ReportLog: Record "ARC Follow-up Log";
+                    FollowUpReport: Report "ARC Follow-up Log Report";
                     TempBlob: Codeunit "Temp Blob";
-                    RecRef: RecordRef;
                     OutStr: OutStream;
                     InStr: InStream;
                     FileName: Text;
-                    FirstEntryNo: Integer;
-                    MaxEntries: Integer;
                 begin
-                    MaxEntries := 30;
-
-                    // No page filters are copied, so a selected or filtered record has no effect
-                    FollowUpLog.Reset();
-                    FollowUpLog.SetCurrentKey("Entry No.");
-                    if not FollowUpLog.FindLast() then begin
-                        Message('There are no follow-up entries to download.');
-                        exit;
-                    end;
-
-                    // Step back to the 30th newest entry (stops at the first record if fewer exist)
-                    FollowUpLog.Next(-(MaxEntries - 1));
-                    FirstEntryNo := FollowUpLog."Entry No.";
-
-                    // Only the last 30 entries go to the report
-                    ReportLog.Reset();
-                    ReportLog.SetFilter("Entry No.", '%1..', FirstEntryNo);
-                    RecRef.GetTable(ReportLog);
+                    FollowUpReport.SetMaxEntries(30);
 
                     TempBlob.CreateOutStream(OutStr);
-                    Report.SaveAs(Report::"ARC Follow-up Log Report", '', ReportFormat::Word, OutStr, RecRef);
+                    FollowUpReport.SaveAs('', ReportFormat::Word, OutStr);
 
                     TempBlob.CreateInStream(InStr);
                     FileName := 'FollowUpHistory.docx';
