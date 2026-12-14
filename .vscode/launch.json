@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "My Sandbox",
+            "request": "launch",
+            "type": "al",
+            "schemaUpdateMode": "ForceSync",
+            "environmentType": "Sandbox",
+            "environmentName": "sandbox",
+            "tenant": "be8e1ebd-14f4-4d64-984b-a0c616ddcea4",
+            "startupObjectId": 22,
+            "startupObjectType": "Page",
+            "breakOnError": "All",
+            "launchBrowser": true,
+            "enableLongRunningSqlStatements": true,
+            "enableSqlInformationDebugger": true
+        }
+    ]
+}
