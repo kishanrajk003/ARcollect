@@ -52,8 +52,9 @@ page 50171 "ARC Follow-up Log"
                 begin
                     MaxEntries := 30;
 
-                    // Respect the filters currently applied on the page
-                    FollowUpLog.CopyFilters(Rec);
+                    // No page filters are copied, so a selected or filtered record has no effect
+                    FollowUpLog.Reset();
+                    FollowUpLog.SetCurrentKey("Entry No.");
                     if not FollowUpLog.FindLast() then begin
                         Message('There are no follow-up entries to download.');
                         exit;
@@ -63,8 +64,8 @@ page 50171 "ARC Follow-up Log"
                     FollowUpLog.Next(-(MaxEntries - 1));
                     FirstEntryNo := FollowUpLog."Entry No.";
 
-                    // Build the filtered set that goes to the report
-                    ReportLog.CopyFilters(Rec);
+                    // Only the last 30 entries go to the report
+                    ReportLog.Reset();
                     ReportLog.SetFilter("Entry No.", '%1..', FirstEntryNo);
                     RecRef.GetTable(ReportLog);
 
@@ -76,7 +77,6 @@ page 50171 "ARC Follow-up Log"
                     DownloadFromStream(InStr, 'Download follow-up history', '', '', FileName);
                 end;
             }
-
         }
         area(Promoted)
         {
