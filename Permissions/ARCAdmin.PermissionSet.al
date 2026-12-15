@@ -4,6 +4,8 @@ permissionset 50156 "ARC Admin"
     Caption = 'ARCollect Admin';
 
     Permissions =
+        codeunit "ARC Reminder Preview" = X,
+        page "ARC Reminder Preview" = X,
         report "ARC Aged Balances" = X,
         page "ARC Follow-up FactBox" = X,
         codeunit "ARC Invoice Actions" = X,

@@ -71,6 +71,22 @@ codeunit 50168 "ARC Reminder Management"
         exit(SentCount);
     end;
 
+    // Which reminder step is due for an invoice today (0 = none). Used by the preview.
+    procedure GetDueStepForEntry(DueDate: Date): Integer
+    var
+        ARCSetup: Record "ARC Setup";
+    begin
+        if not ARCSetup.Get() then
+            exit(0);
+        exit(GetDueStep(DueDate, ARCSetup));
+    end;
+
+    // The same key ProcessEntry uses, so the preview can tell whether a reminder was already sent.
+    procedure GetDispatchKey(EntryNo: Integer; Step: Integer; Channel: Enum "ARC Channel"): Code[50]
+    begin
+        exit(CopyStr('E' + Format(EntryNo, 0, 9) + '-S' + Format(Step, 0, 9) + '-' + GetChannelCode(Channel), 1, 50));
+    end;
+
     local procedure ProcessEntry(var CollectionEntry: Record "ARC Collection Entry"; ARCSetup: Record "ARC Setup"; Channel: Enum "ARC Channel"): Boolean
     var
         Dispatch: Record "ARC Reminder Dispatch";

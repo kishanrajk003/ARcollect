@@ -4,6 +4,8 @@ permissionset 50157 "ARC Collector"
     Caption = 'ARCollect Collector';
 
     Permissions =
+        codeunit "ARC Reminder Preview" = X,
+        page "ARC Reminder Preview" = X,
         page "ARC Follow-up FactBox" = X,
         codeunit "ARC Invoice Actions" = X,
         tabledata "Sales Invoice Header" = R,
