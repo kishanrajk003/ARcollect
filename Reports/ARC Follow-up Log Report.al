@@ -106,13 +106,18 @@ report 50150 "ARC Follow-up Log Report"
 
     dataset
     {
+        dataitem(Header; Integer)
+        {
+            DataItemTableView = sorting(Number) where(Number = const(1));
+
+            column(CompanyNameText; CompanyName()) { }
+            column(RunDateText; Format(Today(), 0, 4)) { }
+        }
         dataitem(FollowUpLog; "ARC Follow-up Log")
         {
             DataItemTableView = sorting("Entry No.") order(descending);
             RequestFilterFields = "Customer No.", "Document No.", "Follow-up Type", Channel, "Logged At";
 
-            column(CompanyName; CompanyName()) { }
-            column(RunDate; Format(Today(), 0, 4)) { }
             column(EntryNo; "Entry No.") { }
             column(LoggedAt; FmtDateTime("Logged At")) { }
             column(DocumentNo; "Document No.") { }
