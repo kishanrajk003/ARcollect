@@ -34,7 +34,7 @@ page 50171 "ARC Follow-up Log"
 
             action(DownloadWord)
             {
-                Caption = 'Download Last 30 as Word';
+                Caption = 'Download Last 31 as Word';
                 Image = Word;
                 ToolTip = 'Download the 30 most recent follow-up entries as a Word document.';
 
