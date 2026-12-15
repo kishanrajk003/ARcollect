@@ -40,21 +40,19 @@ page 50171 "ARC Follow-up Log"
 
                 trigger OnAction()
                 var
-                    AllEntries: Record "ARC Follow-up Log";
                     FollowUpReport: Report "ARC Follow-up Log Report";
                     TempBlob: Codeunit "Temp Blob";
                     OutStr: OutStream;
                     InStr: InStream;
                     FileName: Text;
                 begin
-                    // TEMPORARY CHECK: remove these two lines once the problem is solved
-                    AllEntries.Reset();
-                    Message('New code is running. Total entries in table: %1. Page filters: [%2]', AllEntries.Count(), Rec.GetFilters());
-
                     FollowUpReport.SetMaxEntries(30);
 
                     TempBlob.CreateOutStream(OutStr);
                     FollowUpReport.SaveAs('', ReportFormat::Word, OutStr);
+
+                    // TEMPORARY CHECK: remove this line once the problem is solved
+                    Message('Rows sent to the Word layout: %1', FollowUpReport.GetRowCount());
 
                     TempBlob.CreateInStream(InStr);
                     FileName := 'FollowUpHistory.docx';
