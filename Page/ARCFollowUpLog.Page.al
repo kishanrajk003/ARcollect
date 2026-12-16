@@ -1,4 +1,3 @@
-
 page 50171 "ARC Follow-up Log"
 {
     Caption = 'Follow-up History';
@@ -87,32 +86,38 @@ page 50171 "ARC Follow-up Log"
                     Html.AppendLine('<title>Follow-up History</title>');
 
                     Html.AppendLine('<style>');
-                    Html.AppendLine('body { font-family: Calibri, Arial; font-size: 10pt; }');
-                    Html.AppendLine('h2 { color: #333333; }');
+                    // Landscape page so all 8 columns fit comfortably (remove these two lines for portrait)
+                    Html.AppendLine('@page WordSection1 { size: 11.69in 8.27in; mso-page-orientation: landscape; margin: 0.6in; }');
+                    Html.AppendLine('div.WordSection1 { page: WordSection1; }');
+                    Html.AppendLine('body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; color: #000000; }');
+                    Html.AppendLine('p.title { font-size: 20pt; font-weight: bold; color: #1F3864; margin: 0 0 6pt 0; }');
+                    Html.AppendLine('p.company { font-size: 12pt; font-weight: bold; color: #000000; margin: 0 0 2pt 0; }');
+                    Html.AppendLine('p.rundate { font-size: 9pt; color: #595959; margin: 0 0 14pt 0; }');
+                    Html.AppendLine('p.total { font-size: 9pt; color: #595959; margin: 8pt 0 0 0; }');
                     Html.AppendLine('table { border-collapse: collapse; width: 100%; }');
-                    Html.AppendLine('th, td { border: 1px solid #BFBFBF; padding: 5px; text-align: left; }');
-                    Html.AppendLine('th { background-color: #D9EAF7; font-weight: bold; }');
+                    Html.AppendLine('th { background: #1F3864; color: #FFFFFF; font-weight: bold; font-size: 9pt; text-align: left; padding: 4px 6px; border: 1px solid #1F3864; }');
+                    Html.AppendLine('td { font-size: 9pt; text-align: left; padding: 4px 6px; border: 1px solid #D9D9D9; vertical-align: top; }');
                     Html.AppendLine('</style>');
 
                     Html.AppendLine('</head><body>');
+                    Html.AppendLine('<div class="WordSection1">');
 
-                    Html.AppendLine('<h2>Follow-up History</h2>');
-                    Html.AppendLine(
-                        '<p>' + Enc(CompanyName()) +
-                        ' - ' + Enc(Format(Today(), 0, 4)) + '</p>');
+                    Html.AppendLine('<p class="title">Follow-up History</p>');
+                    Html.AppendLine('<p class="company">' + Enc(CompanyName()) + '</p>');
+                    Html.AppendLine('<p class="rundate">' + Enc(Format(Today(), 0, 4)) + '</p>');
 
                     Html.AppendLine('<table>');
 
                     Html.AppendLine(
                         '<tr>' +
-                        '<th>Logged At</th>' +
-                        '<th>Document No.</th>' +
-                        '<th>Customer No.</th>' +
-                        '<th>Follow-up Type</th>' +
-                        '<th>Channel</th>' +
-                        '<th>Result</th>' +
-                        '<th>Notes</th>' +
-                        '<th>User ID</th>' +
+                        '<th bgcolor="#1F3864" width="12%">Logged At</th>' +
+                        '<th bgcolor="#1F3864" width="11%">Document No.</th>' +
+                        '<th bgcolor="#1F3864" width="11%">Customer No.</th>' +
+                        '<th bgcolor="#1F3864" width="9%">Type</th>' +
+                        '<th bgcolor="#1F3864" width="8%">Channel</th>' +
+                        '<th bgcolor="#1F3864" width="14%">Result</th>' +
+                        '<th bgcolor="#1F3864" width="25%">Notes</th>' +
+                        '<th bgcolor="#1F3864" width="10%">User ID</th>' +
                         '</tr>');
 
                     // Retrieve and export all matching records.
@@ -139,10 +144,9 @@ page 50171 "ARC Follow-up Log"
 
                     Html.AppendLine('</table>');
 
-                    Html.AppendLine(
-                        '<p><b>Total Follow-up Entries: ' +
-                        Format(Counter) + '</b></p>');
+                    Html.AppendLine('<p class="total">Total Follow-up Entries: ' + Format(Counter) + '</p>');
 
+                    Html.AppendLine('</div>');
                     Html.AppendLine('</body></html>');
 
                     // Create Word-compatible HTML document.
