@@ -4,6 +4,9 @@ permissionset 50156 "ARC Admin"
     Caption = 'ARCollect Admin';
 
     Permissions =
+        tabledata "ARC PayU Event" = RIMD,
+        page "ARC PayU Events" = X,
+        codeunit "ARC PayU Event Management" = X,
         codeunit "ARC Reminder Preview" = X,
         page "ARC Reminder Preview" = X,
         report "ARC Aged Balances" = X,

@@ -81,6 +81,11 @@ page 50154 "ARC Collections Queue"
                 {
                     ToolTip = 'Paste the PayU payment link for this invoice. It is added to the reminders.';
                 }
+
+                field("Merchant Reference"; Rec."Merchant Reference")
+                {
+                    ToolTip = 'The unique reference entered in PayU for this invoice. It is used to match the payment back to the invoice.';
+                }
                 field(Status; Rec.Status)
                 {
                     ToolTip = 'Where this invoice is in the collection process.';

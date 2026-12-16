@@ -1,0 +1,71 @@
+page 50195 "ARC PayU Events"
+{
+    Caption = 'PayU Events';
+    PageType = List;
+    ApplicationArea = All;
+    UsageCategory = Lists;
+    SourceTable = "ARC PayU Event";
+    Editable = true;
+    InsertAllowed = true;
+    SourceTableView = sorting("Entry No.") order(descending);
+    DelayedInsert = true;
+
+    layout
+    {
+        area(Content)
+        {
+            repeater(Group)
+            {
+                field("Received At"; Rec."Received At") { ToolTip = 'When the event arrived.'; }
+                field(Status; Rec.Status) { ToolTip = 'Where the event stands.'; }
+                field("Review Reason"; Rec."Review Reason") { ToolTip = 'Why the event needs attention.'; }
+                field("Merchant Reference"; Rec."Merchant Reference") { ToolTip = 'The reference used to find the invoice.'; }
+                field(Amount; Rec.Amount) { ToolTip = 'Amount PayU reports.'; }
+                field("Provider Status"; Rec."Provider Status") { ToolTip = 'The status PayU reported.'; }
+                field("Provider Transaction ID"; Rec."Provider Transaction ID") { ToolTip = 'Your transaction ID sent to PayU.'; }
+                field("Provider Payment ID"; Rec."Provider Payment ID") { ToolTip = 'PayU''s own payment ID.'; }
+                field("Provider Verified"; Rec."Provider Verified") { ToolTip = 'Whether the service confirmed the event with PayU.'; }
+                field("Cust. Ledger Entry No."; Rec."Cust. Ledger Entry No.") { ToolTip = 'The matched customer ledger entry.'; }
+
+                field("Merchant ID"; Rec."Merchant ID") { ToolTip = 'The merchant ID PayU reports.'; }
+                field("Currency Code"; Rec."Currency Code") { ToolTip = 'The currency of the payment.'; }
+            }
+        }
+    }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(ProcessNow)
+            {
+                Caption = 'Process Now';
+                Image = Start;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'Checks all newly received events.';
+
+                trigger OnAction()
+                begin
+                    Codeunit.Run(Codeunit::"ARC PayU Event Management");
+                    CurrPage.Update(false);
+                end;
+            }
+            action(Recheck)
+            {
+                Caption = 'Check Again';
+                Image = Refresh;
+                ToolTip = 'Checks the selected event again, for example after fixing the merchant reference on the invoice.';
+
+                trigger OnAction()
+                var
+                    EventMgt: Codeunit "ARC PayU Event Management";
+                begin
+                    EventMgt.Recheck(Rec);
+                    CurrPage.Update(false);
+                end;
+            }
+        }
+    }
+}

@@ -113,6 +113,24 @@ table 50158 "ARC Collection Entry"
                     Error('The payment link must start with https://');
             end;
         }
+
+        field(41; "Merchant Reference"; Text[50])
+        {
+            Caption = 'Merchant Reference';
+
+            trigger OnValidate()
+            var
+                Other: Record "ARC Collection Entry";
+            begin
+                "Merchant Reference" := DelChr("Merchant Reference", '<>', ' ');
+                if "Merchant Reference" = '' then
+                    exit;
+                Other.SetRange("Merchant Reference", "Merchant Reference");
+                Other.SetFilter("Entry No.", '<>%1', "Entry No.");
+                if not Other.IsEmpty() then
+                    Error('Merchant reference "%1" is already used on another invoice.', "Merchant Reference");
+            end;
+        }
     }
 
     keys
@@ -125,6 +143,10 @@ table 50158 "ARC Collection Entry"
         {
         }
         key(DueDate; "Due Date")
+        {
+        }
+
+        key(MerchantRef; "Merchant Reference")
         {
         }
     }
