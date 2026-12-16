@@ -90,6 +90,19 @@ codeunit 50177 "ARC Follow-up Management"
         CollectionEntry.Modify();
     end;
 
+    // Records a system-generated note, such as "invoice reopened".
+    procedure LogSystemNote(CollectionEntry: Record "ARC Collection Entry"; ResultText: Text; NotesText: Text)
+    var
+        Log: Record "ARC Follow-up Log";
+    begin
+        Log.Init();
+        BaseFields(Log, CollectionEntry, Log."Follow-up Type"::Note);
+        Log.Channel := Log.Channel::Other;
+        Log.Result := CopyStr(ResultText, 1, MaxStrLen(Log.Result));
+        Log.Notes := CopyStr(NotesText, 1, MaxStrLen(Log.Notes));
+        InsertLog(Log);
+    end;
+
     local procedure BaseFields(var Log: Record "ARC Follow-up Log"; CollectionEntry: Record "ARC Collection Entry"; FollowUpType: Enum "ARC Follow-up Type")
     begin
         Log."Collection Entry No." := CollectionEntry."Entry No.";
