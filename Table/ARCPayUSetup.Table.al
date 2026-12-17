@@ -70,18 +70,18 @@ table 50198 "ARC PayU Setup"
             Editable = false;
         }
 
-        field(40; "PayU Mode"; Enum "ARC PayU Mode")
-        {
-            Caption = 'PayU Mode';
+        // field(40; "PayU Mode"; Enum "ARC PayU Mode")
+        // {
+        //     Caption = 'PayU Mode';
 
-            trigger OnValidate()
-            var
-                PayUAuth: Codeunit "ARC PayU Auth";
-            begin
-                if "PayU Mode" = "PayU Mode"::Integrated then
-                    PayUAuth.CheckConfigured();
-            end;
-        }
+        //     trigger OnValidate()
+        //     var
+        //         PayUAuth: Codeunit "ARC PayU Auth";
+        //     begin
+        //         if "PayU Mode" = "PayU Mode"::Integrated then
+        //             PayUAuth.CheckConfigured();
+        //     end;
+        // }
     }
 
     keys
