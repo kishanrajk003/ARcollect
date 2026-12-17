@@ -5,10 +5,10 @@ page 50195 "ARC PayU Events"
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "ARC PayU Event";
-    Editable = true;
-    InsertAllowed = true;
+    Editable = false;
+    //InsertAllowed = true;
     SourceTableView = sorting("Entry No.") order(descending);
-    DelayedInsert = true;
+    //DelayedInsert = true;
 
     layout
     {
