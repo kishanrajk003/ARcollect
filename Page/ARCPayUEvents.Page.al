@@ -78,6 +78,7 @@ page 50195 "ARC PayU Events"
             {
                 Caption = 'Check Again';
                 Image = Refresh;
+                Enabled = CanRecheck;
                 ToolTip = 'Checks the selected event again, for example after fixing the merchant reference on the invoice.';
 
                 trigger OnAction()
@@ -93,6 +94,7 @@ page 50195 "ARC PayU Events"
             {
                 Caption = 'Send to Cash Receipt Journal';
                 Image = PostBatch;
+                Enabled = CanSend;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
@@ -100,6 +102,7 @@ page 50195 "ARC PayU Events"
 
                 trigger OnAction()
                 var
+
                     EventsToStage: Record "ARC PayU Event";
                     Poster: Codeunit "ARC PayU Journal Poster";
                     Staged: Integer;
@@ -123,6 +126,7 @@ page 50195 "ARC PayU Events"
             {
                 Caption = 'Open Cash Receipt Journal';
                 Image = Journals;
+                Enabled = CanOpenJournal;
                 ToolTip = 'Opens the Cash Receipt Journal to review and post the PayU receipts.';
 
                 trigger OnAction()
@@ -136,7 +140,20 @@ page 50195 "ARC PayU Events"
     trigger OnOpenPage()
     var
         Poster: Codeunit "ARC PayU Journal Poster";
+
     begin
         Poster.RefreshStatuses();
     end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        CanSend := Rec.Status = Rec.Status::Ready;
+        CanRecheck := Rec.Status = Rec.Status::"Needs Review";
+        CanOpenJournal := Rec.Status = Rec.Status::"In Journal";
+    end;
+
+    var
+        CanSend: Boolean;
+        CanRecheck: Boolean;
+        CanOpenJournal: Boolean;
 }
