@@ -68,6 +68,27 @@ table 50193 "ARC PayU Event"
             Caption = 'Cust. Ledger Entry No.';
             Editable = false;
         }
+
+        field(40; "Journal Template Name"; Code[10])
+        {
+            Caption = 'Journal Template';
+            Editable = false;
+        }
+        field(41; "Journal Batch Name"; Code[10])
+        {
+            Caption = 'Journal Batch';
+            Editable = false;
+        }
+        field(42; "Journal Line No."; Integer)
+        {
+            Caption = 'Journal Line No.';
+            Editable = false;
+        }
+        field(43; "Journal Document No."; Code[20])
+        {
+            Caption = 'Journal Document No.';
+            Editable = false;
+        }
     }
 
     keys

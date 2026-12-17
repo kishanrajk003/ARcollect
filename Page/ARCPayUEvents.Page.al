@@ -25,7 +25,10 @@ page 50195 "ARC PayU Events"
                 field("Provider Transaction ID"; Rec."Provider Transaction ID") { ToolTip = 'Your transaction ID sent to PayU.'; }
                 field("Provider Payment ID"; Rec."Provider Payment ID") { ToolTip = 'PayU''s own payment ID.'; }
                 field("Provider Verified"; Rec."Provider Verified") { ToolTip = 'Whether the service confirmed the event with PayU.'; }
+
+                field("Journal Document No."; Rec."Journal Document No.") { ToolTip = 'The document number of the Cash Receipt Journal line created for this event.'; }
                 field("Cust. Ledger Entry No."; Rec."Cust. Ledger Entry No.")
+
                 {
                     ToolTip = 'The matched customer ledger entry. Select the number to open it.';
 
@@ -85,6 +88,55 @@ page 50195 "ARC PayU Events"
                     CurrPage.Update(false);
                 end;
             }
+
+            action(SendToJournal)
+            {
+                Caption = 'Send to Cash Receipt Journal';
+                Image = PostBatch;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'Creates a Cash Receipt Journal line for each selected event that is ready to post. Finance reviews and posts the journal.';
+
+                trigger OnAction()
+                var
+                    EventsToStage: Record "ARC PayU Event";
+                    Poster: Codeunit "ARC PayU Journal Poster";
+                    Staged: Integer;
+                begin
+                    CurrPage.SetSelectionFilter(EventsToStage);
+                    EventsToStage.SetRange(Status, EventsToStage.Status::Ready);
+                    if EventsToStage.IsEmpty() then begin
+                        Message('Select at least one event with the status "Ready to post".');
+                        exit;
+                    end;
+
+                    if not Confirm('Create %1 line(s) in the Cash Receipt Journal? Finance still reviews and posts them there.', false, EventsToStage.Count()) then
+                        exit;
+
+                    Staged := Poster.StageEvents(EventsToStage);
+                    CurrPage.Update(false);
+                    Message('%1 event(s) sent to the Cash Receipt Journal. Any that could not be sent moved to Needs review. See the Review Reason.', Staged);
+                end;
+            }
+            action(OpenJournal)
+            {
+                Caption = 'Open Cash Receipt Journal';
+                Image = Journals;
+                ToolTip = 'Opens the Cash Receipt Journal to review and post the PayU receipts.';
+
+                trigger OnAction()
+                begin
+                    Page.Run(Page::"Cash Receipt Journal");
+                end;
+            }
         }
     }
+
+    trigger OnOpenPage()
+    var
+        Poster: Codeunit "ARC PayU Journal Poster";
+    begin
+        Poster.RefreshStatuses();
+    end;
 }

@@ -9,4 +9,6 @@ enum 50192 "ARC PayU Event Status"
     value(3; Rejected) { Caption = 'Rejected'; }
     value(4; Ignored) { Caption = 'Ignored'; }
     value(5; Posted) { Caption = 'Posted'; }
+
+    value(6; "In Journal") { Caption = 'In journal'; }
 }

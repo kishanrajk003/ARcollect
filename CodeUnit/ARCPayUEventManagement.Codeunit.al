@@ -8,11 +8,14 @@ codeunit 50194 "ARC PayU Event Management"
     procedure ProcessReceived()
     var
         PayUEvent: Record "ARC PayU Event";
+        Poster: Codeunit "ARC PayU Journal Poster";
     begin
         // Every pass moves the record out of "Received", so this loop always ends.
         PayUEvent.SetRange(Status, PayUEvent.Status::Received);
         while PayUEvent.FindFirst() do
             EvaluateEvent(PayUEvent);
+
+        Poster.RefreshStatuses();
     end;
 
     procedure Recheck(var PayUEvent: Record "ARC PayU Event")
