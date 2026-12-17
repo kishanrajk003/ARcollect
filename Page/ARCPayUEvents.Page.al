@@ -25,7 +25,26 @@ page 50195 "ARC PayU Events"
                 field("Provider Transaction ID"; Rec."Provider Transaction ID") { ToolTip = 'Your transaction ID sent to PayU.'; }
                 field("Provider Payment ID"; Rec."Provider Payment ID") { ToolTip = 'PayU''s own payment ID.'; }
                 field("Provider Verified"; Rec."Provider Verified") { ToolTip = 'Whether the service confirmed the event with PayU.'; }
-                field("Cust. Ledger Entry No."; Rec."Cust. Ledger Entry No.") { ToolTip = 'The matched customer ledger entry.'; }
+                field("Cust. Ledger Entry No."; Rec."Cust. Ledger Entry No.")
+                {
+                    ToolTip = 'The matched customer ledger entry. Select the number to open it.';
+
+                    trigger OnDrillDown()
+                    var
+                        CustLedgerEntry: Record "Cust. Ledger Entry";
+                    begin
+                        if Rec."Cust. Ledger Entry No." = 0 then begin
+                            Message('This event is not matched to an invoice yet.');
+                            exit;
+                        end;
+
+                        CustLedgerEntry.SetRange("Entry No.", Rec."Cust. Ledger Entry No.");
+                        if CustLedgerEntry.IsEmpty() then
+                            Error('Customer ledger entry %1 could not be found.', Rec."Cust. Ledger Entry No.");
+
+                        Page.Run(Page::"Customer Ledger Entries", CustLedgerEntry);
+                    end;
+                }
 
                 field("Merchant ID"; Rec."Merchant ID") { ToolTip = 'The merchant ID PayU reports.'; }
                 field("Currency Code"; Rec."Currency Code") { ToolTip = 'The currency of the payment.'; }
