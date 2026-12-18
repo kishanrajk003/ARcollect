@@ -56,6 +56,7 @@ page 50171 "ARC Follow-up Log"
     {
         area(Processing)
         {
+            // Button 1: original HTML-based Word export
             action(DownloadWord)
             {
                 ApplicationArea = All;
@@ -86,7 +87,6 @@ page 50171 "ARC Follow-up Log"
                     Html.AppendLine('<title>Follow-up History</title>');
 
                     Html.AppendLine('<style>');
-                    // Landscape page so all 8 columns fit comfortably (remove these two lines for portrait)
                     Html.AppendLine('@page WordSection1 { size: 11.69in 8.27in; mso-page-orientation: landscape; margin: 0.6in; }');
                     Html.AppendLine('div.WordSection1 { page: WordSection1; }');
                     Html.AppendLine('body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; color: #000000; }');
@@ -165,6 +165,23 @@ page 50171 "ARC Follow-up Log"
                         FileName);
                 end;
             }
+
+            // Button 2: report using the Word layout from Report Layouts
+            action(PrintReport)
+            {
+                ApplicationArea = All;
+                Caption = 'Print Follow-up History Report';
+                Image = Report;
+                ToolTip = 'Run the follow-up history report for the entries shown in the list, using the Word layout. Save it as Word or PDF.';
+
+                trigger OnAction()
+                var
+                    FollowUpLog: Record "ARC Follow-up Log";
+                begin
+                    FollowUpLog.CopyFilters(Rec);
+                    Report.Run(Report::"ARC Follow-up History", true, false, FollowUpLog);
+                end;
+            }
         }
 
         area(Promoted)
@@ -172,11 +189,13 @@ page 50171 "ARC Follow-up Log"
             actionref(DownloadWord_Promoted; DownloadWord)
             {
             }
+            actionref(PrintReport_Promoted; PrintReport)
+            {
+            }
         }
     }
 
-    // HTML encoding procedure.
-    // This must be outside the actions and layout sections.
+    // HTML encoding procedure used by the HTML-based download.
     local procedure Enc(Value: Text): Text
     begin
         Value := Value.Replace('&', '&amp;');

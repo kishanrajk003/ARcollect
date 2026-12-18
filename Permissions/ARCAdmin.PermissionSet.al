@@ -4,16 +4,8 @@ permissionset 50156 "ARC Admin"
     Caption = 'ARCollect Admin';
 
     Permissions =
-        codeunit "ARC PayU Journal Poster" = X,
-        tabledata "Gen. Journal Line" = RIMD,
-        tabledata "No. Series" = R,
-        tabledata "No. Series Line" = RIM,
-        tabledata "ARC PayU Event" = RIMD,
-        page "ARC PayU Events" = X,
-        codeunit "ARC PayU Event Management" = X,
-        codeunit "ARC Reminder Preview" = X,
-        page "ARC Reminder Preview" = X,
         report "ARC Aged Balances" = X,
+        report "ARC Follow-up History" = X,
         page "ARC Follow-up FactBox" = X,
         codeunit "ARC Invoice Actions" = X,
         tabledata "Sales Invoice Header" = R,
@@ -27,7 +19,7 @@ permissionset 50156 "ARC Admin"
         page "ARC Reminder Exceptions" = X,
         codeunit "ARC Exception Management" = X,
         tabledata "ARC Setup" = RIMD,
-        //tabledata "ARC Collection Entry" = RIMD,
+        tabledata "ARC Collection Entry" = RIMD,
         tabledata "ARC Follow-up Log" = RIMD,
         tabledata "ARC Reminder Dispatch" = RIMD,
         tabledata "ARC Contact Preference" = RIMD,

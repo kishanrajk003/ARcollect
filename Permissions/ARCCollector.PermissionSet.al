@@ -4,8 +4,8 @@ permissionset 50157 "ARC Collector"
     Caption = 'ARCollect Collector';
 
     Permissions =
-        codeunit "ARC Reminder Preview" = X,
-        page "ARC Reminder Preview" = X,
+        report "ARC Aged Balances" = X,
+        report "ARC Follow-up History" = X,
         page "ARC Follow-up FactBox" = X,
         codeunit "ARC Invoice Actions" = X,
         tabledata "Sales Invoice Header" = R,
@@ -17,7 +17,7 @@ permissionset 50157 "ARC Collector"
         codeunit "ARC Follow-up Management" = X,
         page "ARC Follow-up Dialog" = X,
         tabledata "ARC Setup" = R,
-        //tabledata "ARC Collection Entry" = RIM,
+        tabledata "ARC Collection Entry" = RIM,
         tabledata "ARC Follow-up Log" = RI,
         tabledata "ARC Reminder Dispatch" = RIM,
         tabledata "ARC Contact Preference" = RIM,
