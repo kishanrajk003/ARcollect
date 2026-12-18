@@ -67,6 +67,14 @@ table 50159 "ARC Setup"
         field(40; "PayU Mode"; Enum "ARC PayU Mode")
         {
             Caption = 'PayU Mode';
+
+            trigger OnValidate()
+            var
+                PayUAuth: Codeunit "ARC PayU Auth";
+            begin
+                if "PayU Mode" = "PayU Mode"::Integrated then
+                    PayUAuth.CheckConfigured();
+            end;
         }
 
         field(41; "Messaging Provider"; Enum "ARC Provider Type")

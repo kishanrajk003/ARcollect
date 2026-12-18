@@ -24,11 +24,8 @@ codeunit 50150 "ARC Queue Management"
         CollectionEntry.SetRange("Cust. Ledger Entry No.", CustLedgerEntryNo);
         if CollectionEntry.FindFirst() then begin
             CollectionEntry.Reset();
-            if (CollectionEntry.Status = CollectionEntry.Status::Closed) and CustLedgerEntry.Open then begin
-                CollectionEntry.Status := CollectionEntry.Status::Open;
-                CollectionEntry.UpdateAgeing();
-                CollectionEntry.Modify();
-            end;
+            if (CollectionEntry.Status = CollectionEntry.Status::Closed) and CustLedgerEntry.Open then
+                ReopenEntry(CollectionEntry, CustLedgerEntry);
             exit(CustLedgerEntry.Open);
         end;
 
@@ -70,7 +67,12 @@ codeunit 50150 "ARC Queue Management"
             repeat
                 CollectionEntry.Reset();
                 CollectionEntry.SetRange("Cust. Ledger Entry No.", CustLedgerEntry."Entry No.");
-                if CollectionEntry.IsEmpty() then begin
+                if CollectionEntry.FindFirst() then begin
+                    // The invoice is open but its queue row was closed earlier,
+                    // for example because the payment was later reversed or unapplied.
+                    if CollectionEntry.Status = CollectionEntry.Status::Closed then
+                        ReopenEntry(CollectionEntry, CustLedgerEntry);
+                end else begin
                     CollectionEntry.Reset();
                     CollectionEntry.Init();
                     CollectionEntry."Entry No." := NextEntryNo;
@@ -84,6 +86,22 @@ codeunit 50150 "ARC Queue Management"
                     NextEntryNo += 1;
                 end;
             until CustLedgerEntry.Next() = 0;
+    end;
+
+    local procedure ReopenEntry(var CollectionEntry: Record "ARC Collection Entry"; CustLedgerEntry: Record "Cust. Ledger Entry")
+    var
+        FollowUpMgt: Codeunit "ARC Follow-up Management";
+    begin
+        CollectionEntry.Status := CollectionEntry.Status::Open;
+        // Holds from before the payment no longer apply.
+        CollectionEntry."Hold Type" := CollectionEntry."Hold Type"::None;
+        CollectionEntry."Hold Until" := 0D;
+        CollectionEntry."Due Date" := CustLedgerEntry."Due Date";
+        CollectionEntry.UpdateAgeing();
+        CollectionEntry.Modify();
+
+        FollowUpMgt.LogSystemNote(CollectionEntry, 'Invoice reopened',
+            'The invoice is open again, for example because a payment was reversed or unapplied. Earlier holds were cleared.');
     end;
 
     local procedure CloseSettledEntries()

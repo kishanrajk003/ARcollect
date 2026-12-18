@@ -122,6 +122,25 @@ page 50155 "ARC Setup"
         }
     }
 
+
+    actions
+    {
+        area(Processing)
+        {
+            action(PayUSetup)
+            {
+                ApplicationArea = All;
+                Caption = 'PayU Setup';
+                Image = Setup;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = page "ARC PayU Setup";
+                ToolTip = 'Merchant ID, credentials and payment link settings.';
+            }
+        }
+    }
+
     trigger OnOpenPage()
     begin
         Rec.Reset();

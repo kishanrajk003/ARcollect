@@ -6,13 +6,24 @@ codeunit 50185 "ARC Invoice Actions"
     var
         CollectionEntry: Record "ARC Collection Entry";
         ReminderMgt: Codeunit "ARC Reminder Management";
+        PreviewPage: Page "ARC Reminder Preview";
         SentCount: Integer;
     begin
         if not GetEntry(CustLedgerEntryNo, CollectionEntry) then
             exit;
 
+        PreviewPage.Setup(CollectionEntry."Entry No.", true);
+        PreviewPage.RunModal();
+        if not PreviewPage.SendConfirmed() then
+            exit;
+
+        if not PreviewPage.AnyWillSend() then begin
+            Message('Nothing was sent for invoice %1. The preview shows the reason for each channel.', CollectionEntry."Document No.");
+            exit;
+        end;
+
         SentCount := ReminderMgt.RunForEntry(CollectionEntry."Entry No.");
-        Message('%1 reminder(s) sent for invoice %2. Open Reminder History to see the details, including any that were skipped.', SentCount, CollectionEntry."Document No.");
+        Message('%1 reminder(s) sent for invoice %2. Open Reminder History to see the details.', SentCount, CollectionEntry."Document No.");
     end;
 
     procedure AddFollowUp(CustLedgerEntryNo: Integer; FollowUpType: Enum "ARC Follow-up Type")
